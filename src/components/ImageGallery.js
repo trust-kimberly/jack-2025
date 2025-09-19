@@ -4,8 +4,6 @@ import ProjectModal from './ProjectModal';
 
 const ImageGallery = () => {
   const [dominantColors, setDominantColors] = useState({});
-  const [textColors, setTextColors] = useState({});
-  const [loadedImages, setLoadedImages] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [clickedIndex, setClickedIndex] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -13,23 +11,6 @@ const ImageGallery = () => {
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(null);
 
   const images = [
-    {
-      url: `${process.env.PUBLIC_URL}/D4VD_WITHERED.png`,
-      album: 'WITHERED',
-      artist: 'd4vd',
-      year: '2025',
-      role: 'Producer, Songwriter, Engineer',
-      tracks: [
-        'Atomic Land',
-        'Sky',
-        'Say it Back',
-        'Friend Again',
-        'Somewhere in the Middle',
-        'Invisible String Theory',
-        'Ghost',
-        'Afterlife',
-      ],
-    },
     {
       url: `${process.env.PUBLIC_URL}/HAIM_IQUIT.png`,
       album: 'i quit',
@@ -64,14 +45,6 @@ const ImageGallery = () => {
       ],
     },
     {
-      url: `${process.env.PUBLIC_URL}/ARCANE.jpeg`,
-      album: 'Arcane League of Legends: Season 2',
-      artist: 'Various Artists',
-      year: '2024',
-      role: 'Producer, Songwriter',
-      tracks: ['Remember Me by d4vd'],
-    },
-    {
       url: `${process.env.PUBLIC_URL}/DANNY_DISINTEGRATION.jpg`,
       album: 'Disintegration',
       artist: 'Daniel Noah Miller',
@@ -96,14 +69,6 @@ const ImageGallery = () => {
       tracks: ['FAR AWAY', 'KANSAS', 'LOVER TOFU FRUIT'],
     },
     {
-      url: `${process.env.PUBLIC_URL}/D4VD_WITHERING.png`,
-      album: 'Withering',
-      artist: 'd4vd',
-      year: '2024',
-      role: 'Producer, Songwriter, Engineer',
-      tracks: ['Entire EP'],
-    },
-    {
       url: `${process.env.PUBLIC_URL}/RAHUL_DBMIC.jpg`,
       album: 'DEPRESSED BUT MAKE IT COOL',
       artist: 'Rahul',
@@ -118,14 +83,6 @@ const ImageGallery = () => {
       year: '2023',
       role: 'Producer, Songwriter, Engineer, Mixer',
       tracks: ['wet nose'],
-    },
-    {
-      url: `${process.env.PUBLIC_URL}/D4VD_HOUSE.png`,
-      album: 'My House is not a Home',
-      artist: 'd4vd',
-      year: '2024',
-      role: 'Producer, Songwriter, Engineer',
-      tracks: ['My House is not a Home'],
     },
     {
       url: `${process.env.PUBLIC_URL}/HAIM_WIMPIII.png`,
@@ -229,10 +186,6 @@ const ImageGallery = () => {
             ...prev,
             [index]: rgbColor,
           }));
-          setTextColors((prev) => ({
-            ...prev,
-            [index]: getContrastColor(r, g, b),
-          }));
         } catch (error) {
           console.warn(`Failed to extract color for image ${index}:`, error);
           // Set a fallback color if color extraction fails
@@ -240,17 +193,7 @@ const ImageGallery = () => {
             ...prev,
             [index]: 'rgb(128, 128, 128)',
           }));
-          setTextColors((prev) => ({
-            ...prev,
-            [index]: '#ffffff',
-          }));
         }
-        setLoadedImages((prev) => prev + 1);
-      };
-
-      img.onerror = () => {
-        console.error(`Failed to load image ${index}:`, image.url);
-        setLoadedImages((prev) => prev + 1);
       };
     });
   }, []);
