@@ -28,17 +28,17 @@ const ProjectModal = ({
     }
   }, [isOpen]);
 
-  const handleKeyDown = (e) => {
-    if (e.key === 'Escape') {
-      onClose();
-    } else if (e.key === 'ArrowLeft' && hasPrevious) {
-      onPrevious();
-    } else if (e.key === 'ArrowRight' && hasNext) {
-      onNext();
-    }
-  };
-
   useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (e.key === 'ArrowLeft' && hasPrevious) {
+        onPrevious();
+      } else if (e.key === 'ArrowRight' && hasNext) {
+        onNext();
+      }
+    };
+
     if (isOpen) {
       document.addEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'hidden';
@@ -47,7 +47,7 @@ const ProjectModal = ({
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'unset';
     };
-  }, [isOpen, hasPrevious, hasNext]);
+  }, [isOpen, hasPrevious, hasNext, onClose, onPrevious, onNext]);
 
   if (!isVisible || !project) return null;
 
