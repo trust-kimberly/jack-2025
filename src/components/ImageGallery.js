@@ -9,7 +9,7 @@ const images = [
     artist: 'Tiffany Day',
     year: '2026',
     role: 'Producer, Songwriter',
-    tracks: ['NO LUCK', 'START OVER', '“FAREWELL, TOLEDO”'],
+    tracks: ['NO LUCK', 'START OVER', 'FAREWELL, TOLEDO'],
   },
   {
     url: `${process.env.PUBLIC_URL}/ROSTAM_AMERICANSTORIES.jpg`,
