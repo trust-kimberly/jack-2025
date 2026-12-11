@@ -20,8 +20,8 @@ const ImageGallery = () => {
       tracks: ['NO LUCK', 'START OVER', '“FAREWELL, TOLEDO”'],
     },
     {
-      url: `${process.env.PUBLIC_URL}/ROSTAM_AMERICANSTORES.jpg`,
-      album: 'American Stores',
+      url: `${process.env.PUBLIC_URL}/ROSTAM_AMERICANSTORIES.jpg`,
+      album: 'American Stories',
       artist: 'Rostam Batmanglij',
       year: '2026',
       role: 'Songwriter',
@@ -101,7 +101,7 @@ const ImageGallery = () => {
       tracks: ['Immoral', 'Track 7'],
     },
     {
-      url: `${process.env.PUBLIC_URL}/TOPAZ_NEWLIFE.jpeg`,
+      url: `${process.env.PUBLIC_URL}/TOPAZ_NEWLIFE.jpg`,
       album: 'New Life',
       artist: 'Topaz Jones',
       year: '2026',
