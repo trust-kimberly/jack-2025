@@ -72,7 +72,7 @@ const ProjectModal = ({
           <div className="relative">
             <img
               src={project.url}
-              alt={project.album}
+              alt={`${project.album} by ${project.artist}, album cover`}
               className="w-full aspect-square object-cover mt-16 md:mt-0"
             />
           </div>

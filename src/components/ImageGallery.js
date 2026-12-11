@@ -321,7 +321,7 @@ const ImageGallery = () => {
             <div className={`hover-glow inline-block w-full duration-400 ease-in-out relative`}>
               <img
                 src={image.url}
-                alt={image.album}
+                alt={`${image.album} by ${image.artist}, album cover`}
                 className="w-full aspect-square object-cover shadow-md"
                 loading="lazy"
               />
